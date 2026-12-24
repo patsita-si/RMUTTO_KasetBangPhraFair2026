@@ -9,105 +9,79 @@
   <!-- Google Fonts: Kanit & Fredoka -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Kanit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Kanit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            cream: '#FFF9F0',
+            cream: '#FFF8F0',
             creamDark: '#F6EADF',
             squirrel: '#F58220',
-            squirrelLight: '#FF9F43',
-            squirrelDark: '#D96B0E',
+            squirrelLight: '#FFA94D',
+            squirrelDark: '#D9680C',
+            acorn: '#9C5A25',
             choco: '#3E2723',
-            chocoSoft: '#4A2C1D',
-            acorn: '#8D5524',
-            acornLight: '#B0723C',
+            chocoSoft: '#5D4037',
           },
           fontFamily: {
             kanit: ['Kanit', 'sans-serif'],
             fredoka: ['Fredoka', 'Kanit', 'sans-serif'],
           },
           boxShadow: {
-            card: '0 12px 32px -8px rgba(62, 39, 35, 0.12)',
-            btn: '0 6px 0 #C45E08, 0 10px 20px rgba(245, 130, 32, 0.35)',
-            btnDark: '0 5px 0 #2A1916, 0 8px 16px rgba(62, 39, 35, 0.25)',
-          }
-        }
-      }
+            card: '0 10px 28px -8px rgba(62, 39, 35, 0.14)',
+            btn: '0 5px 0 #C45E08, 0 8px 16px rgba(245, 130, 32, 0.35)',
+            btnDark: '0 5px 0 #261714',
+          },
+        },
+      },
     };
   </script>
 
   <style>
     body {
       font-family: 'Kanit', sans-serif;
-      background-color: #FFF9F0;
+      background-color: #FFF8F0;
       background-image:
-        radial-gradient(circle at 12% 18%, rgba(255, 159, 67, 0.14) 0%, transparent 32%),
-        radial-gradient(circle at 88% 12%, rgba(141, 85, 36, 0.10) 0%, transparent 28%),
-        radial-gradient(circle at 80% 85%, rgba(245, 130, 32, 0.12) 0%, transparent 35%),
-        radial-gradient(circle at 15% 88%, rgba(255, 159, 67, 0.12) 0%, transparent 30%);
+        radial-gradient(#F5822018 1.5px, transparent 1.5px),
+        radial-gradient(#9C5A2512 1.5px, #FFF8F0 1.5px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
       color: #3E2723;
       min-height: 100vh;
     }
 
-    /* Animated subtle floating icons */
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-10px) rotate(6deg); }
-    }
-    .float-slow {
-      animation: floatSlow 5s ease-in-out infinite;
-    }
-    .float-slow-delay {
-      animation: floatSlow 6s ease-in-out infinite;
-      animation-delay: 1.5s;
-    }
-
-    /* Press effect for bouncy game buttons */
     .game-btn {
-      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease;
     }
     .game-btn:active:not(:disabled) {
       transform: translateY(4px);
     }
     .game-btn-primary:active:not(:disabled) {
-      box-shadow: 0 2px 0 #C45E08, 0 4px 10px rgba(245, 130, 32, 0.25);
+      box-shadow: 0 1px 0 #C45E08, 0 2px 6px rgba(245, 130, 32, 0.25);
     }
     .game-btn-dark:active:not(:disabled) {
-      box-shadow: 0 1px 0 #2A1916, 0 3px 8px rgba(62, 39, 35, 0.2);
+      box-shadow: 0 1px 0 #261714;
     }
 
-    /* Pointer tick animation */
-    @keyframes pointerBounce {
+    /* Pointer bounce when ticking */
+    @keyframes pointerTick {
       0% { transform: translateX(-50%) rotate(0deg); }
-      35% { transform: translateX(-50%) rotate(-18deg); }
-      70% { transform: translateX(-50%) rotate(6deg); }
+      40% { transform: translateX(-50%) rotate(-18deg); }
       100% { transform: translateX(-50%) rotate(0deg); }
     }
     .pointer-tick {
-      animation: pointerBounce 0.16s ease-out;
+      animation: pointerTick 0.12s ease-out;
     }
 
-    /* Pulsing alarm state when timer hits 0 */
-    @keyframes alarmPulse {
-      0%, 100% { transform: scale(1); background-color: #FEF2F2; border-color: #EF4444; }
-      50% { transform: scale(1.02); background-color: #FEE2E2; border-color: #DC2626; }
+    /* Time's up pulse */
+    @keyframes urgentPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
     }
-    .timer-alarm {
-      animation: alarmPulse 0.65s ease-in-out infinite;
-    }
-
-    /* Confetti canvas overlay */
-    #confettiCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 60;
+    .urgent-pulse {
+      animation: urgentPulse 0.7s infinite ease-in-out;
     }
 
     /* Custom scrollbar for history & settings */
@@ -126,22 +100,50 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #F58220;
     }
+
+    /* Optimization for 11-inch LTPS/TFT LCD (1600 x 2560 Portrait) */
+    @media (min-width: 1000px) and (max-width: 1800px) and (orientation: portrait) {
+      body {
+        overflow-x: hidden;
+      }
+      .lcd-compact-header {
+        padding-top: 1.5rem;
+        padding-bottom: 2rem;
+      }
+      .lcd-wheel-box {
+        max-width: 560px !important;
+      }
+      .lcd-timer-digits {
+        font-size: 8.5rem !important;
+      }
+    }
+
+    /* Compact portrait optimization for 8-inch IPS LCD (800 x 1280) */
+    @media (min-width: 720px) and (max-width: 900px) and (orientation: portrait) {
+      body {
+        overflow-x: hidden;
+      }
+      .lcd-compact-header {
+        padding-top: 0.25rem;
+        padding-bottom: 0.75rem;
+      }
+      .lcd-wheel-box {
+        max-width: 340px !important;
+      }
+      .lcd-timer-digits {
+        font-size: 5rem !important;
+      }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-squirrelLight selection:text-choco overflow-x-hidden">
 
   <!-- Confetti Overlay Canvas -->
-  <canvas id="confettiCanvas"></canvas>
-
-  <!-- Floating Decorative SVGs (Desktop only to keep mobile clean) -->
-  <div class="hidden xl:block fixed top-24 left-8 text-4xl opacity-25 pointer-events-none float-slow select-none">🌰</div>
-  <div class="hidden xl:block fixed top-48 right-10 text-4xl opacity-25 pointer-events-none float-slow-delay select-none">🐿️</div>
-  <div class="hidden xl:block fixed bottom-28 left-12 text-3xl opacity-20 pointer-events-none float-slow-delay select-none">🧡</div>
-  <div class="hidden xl:block fixed bottom-24 right-14 text-3xl opacity-20 pointer-events-none float-slow select-none">🌰</div>
+  <canvas id="confettiCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
 
   <!-- Top Navigation / Sound Toggle Bar -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-2 flex items-center justify-between gap-3">
-    <div class="inline-flex items-center gap-2 bg-white/85 backdrop-blur border-2 border-squirrel/25 rounded-full px-3.5 py-1.5 shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-3 pb-1 flex items-center justify-between gap-2">
+    <div class="inline-flex items-center gap-2 bg-white/85 backdrop-blur border-2 border-squirrel/25 rounded-full px-3 py-1 shadow-sm">
       <span class="w-2.5 h-2.5 rounded-full bg-squirrel animate-pulse"></span>
       <span class="text-xs sm:text-sm font-semibold text-chocoSoft tracking-wide">
         Computer Science - RMUTTO <span class="text-squirrel mx-1">|</span> เกษตรแฟร์บางพระ 2026
@@ -149,6 +151,14 @@
     </div>
 
     <div class="flex items-center gap-2">
+      <!-- Test Alarm Button -->
+      <button id="testAlarmBtn" type="button"
+        class="inline-flex items-center gap-1.5 bg-amber-100 hover:bg-amber-200 border-2 border-squirrel/35 text-choco font-semibold text-xs sm:text-sm px-3 py-1.5 rounded-full shadow-sm transition cursor-pointer"
+        title="ทดสอบเสียงแจ้งเตือนเมื่อหมดเวลา">
+        <span>🔔</span>
+        <span class="hidden sm:inline">ทดสอบเสียงหมดเวลา</span>
+      </button>
+
       <!-- Sound Toggle Button -->
       <button id="muteBtn" type="button"
         class="inline-flex items-center gap-1.5 bg-white hover:bg-creamDark border-2 border-choco/15 text-choco font-medium text-xs sm:text-sm px-3.5 py-1.5 rounded-full shadow-sm transition cursor-pointer"
@@ -167,115 +177,66 @@
   </div>
 
   <!-- Main Header -->
-  <header class="max-w-5xl mx-auto px-4 sm:px-6 pt-2 pb-5 text-center">
+  <header class="lcd-compact-header max-w-5xl mx-auto px-4 sm:px-6 pt-2 pb-4 text-center">
     <div class="flex items-center justify-center gap-3 sm:gap-4 mb-1">
       <!-- Cute Inline Squirrel SVG Emblem -->
-      <svg class="w-12 h-12 sm:w-14 sm:h-14 drop-shadow-sm shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Squirrel Mascot">
-        <!-- Fluffy Tail -->
-        <path d="M72 78C89 72 95 50 86 35C79 23 68 25 65 36C62 47 71 53 68 65" fill="#D96B0E" stroke="#3E2723" stroke-width="3.5" stroke-linecap="round"/>
-        <!-- Ears -->
-        <path d="M30 30L24 10L42 22" fill="#F58220" stroke="#3E2723" stroke-width="3.5" stroke-linejoin="round"/>
-        <path d="M62 30L68 10L50 22" fill="#F58220" stroke="#3E2723" stroke-width="3.5" stroke-linejoin="round"/>
-        <!-- Body -->
-        <ellipse cx="46" cy="70" rx="22" ry="20" fill="#F58220" stroke="#3E2723" stroke-width="3.5"/>
-        <ellipse cx="46" cy="72" rx="13" ry="13" fill="#FFF3E0"/>
-        <!-- Head -->
-        <ellipse cx="46" cy="40" rx="24" ry="20" fill="#F58220" stroke="#3E2723" stroke-width="3.5"/>
-        <!-- Cream Face -->
-        <ellipse cx="46" cy="45" rx="18" ry="13" fill="#FFF3E0"/>
-        <!-- Cheeks -->
-        <circle cx="32" cy="45" r="4" fill="#FF8A65" opacity="0.8"/>
-        <circle cx="60" cy="45" r="4" fill="#FF8A65" opacity="0.8"/>
-        <!-- Eyes -->
-        <circle cx="37" cy="37" r="3.5" fill="#3E2723"/>
-        <circle cx="36" cy="35.8" r="1.1" fill="#FFFFFF"/>
-        <circle cx="55" cy="37" r="3.5" fill="#3E2723"/>
-        <circle cx="54" cy="35.8" r="1.1" fill="#FFFFFF"/>
-        <!-- Nose & Tooth -->
-        <ellipse cx="46" cy="44" rx="3.2" ry="2.2" fill="#3E2723"/>
-        <rect x="44" y="47.5" width="4" height="4.5" rx="1" fill="#FFFFFF" stroke="#3E2723" stroke-width="1.2"/>
-        <!-- Acorn held in paws -->
-        <path d="M36 66C36 60 56 60 56 66C56 76 50 83 46 84C42 83 36 76 36 66Z" fill="#8D5524" stroke="#3E2723" stroke-width="2.8"/>
-        <path d="M33 66C33 58 59 58 59 66C52 68 40 68 33 66Z" fill="#5D3A1A" stroke="#3E2723" stroke-width="2.8"/>
-        <path d="M46 57V53" stroke="#3E2723" stroke-width="2.8" stroke-linecap="round"/>
+      <svg class="w-11 h-11 sm:w-12 sm:h-12 drop-shadow-sm shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Squirrel Mascot">
+        <path d="M68 78C86 76 92 52 80 34C72 22 60 28 60 40C60 48 66 56 64 66" fill="#D9680C" />
+        <path d="M70 72C82 68 85 50 76 38C70 30 64 34 64 42" fill="#F58220" />
+        <ellipse cx="48" cy="68" rx="22" ry="20" fill="#F58220" />
+        <ellipse cx="46" cy="70" rx="14" ry="15" fill="#FDE6C4" />
+        <path d="M31 32L24 12L42 26Z" fill="#D9680C" />
+        <path d="M33 30L28 17L40 27Z" fill="#FFA94D" />
+        <path d="M58 32L66 12L48 26Z" fill="#D9680C" />
+        <path d="M56 30L62 17L50 27Z" fill="#FFA94D" />
+        <circle cx="45" cy="41" r="21" fill="#F58220" />
+        <ellipse cx="36" cy="46" rx="9" ry="8" fill="#FDE6C4" />
+        <ellipse cx="54" cy="46" rx="9" ry="8" fill="#FDE6C4" />
+        <ellipse cx="45" cy="49" rx="12" ry="9" fill="#FDE6C4" />
+        <circle cx="37" cy="39" r="3.5" fill="#3E2723" />
+        <circle cx="53" cy="39" r="3.5" fill="#3E2723" />
+        <circle cx="38" cy="38" r="1.2" fill="#FFFFFF" />
+        <circle cx="54" cy="38" r="1.2" fill="#FFFFFF" />
+        <ellipse cx="45" cy="45" rx="3.5" ry="2.2" fill="#3E2723" />
+        <rect x="42.5" y="48.5" width="5" height="4.5" rx="1" fill="#FFFFFF" />
+        <circle cx="30" cy="46" r="3.2" fill="#FF8A65" opacity="0.65" />
+        <circle cx="60" cy="46" r="3.2" fill="#FF8A65" opacity="0.65" />
+        <ellipse cx="45" cy="64" rx="9" ry="11" fill="#9C5A25" />
+        <path d="M35 61C35 54 55 54 55 61C55 63 35 63 35 61Z" fill="#5D4037" />
+        <line x1="45" y1="53" x2="45" y2="56" stroke="#3E2723" stroke-width="2.5" stroke-linecap="round" />
       </svg>
 
-      <h1 class="font-fredoka text-3xl sm:text-5xl lg:text-6xl font-bold text-choco tracking-tight leading-tight">
+      <h1 class="font-fredoka text-3xl sm:text-4xl lg:text-5xl font-bold text-choco tracking-tight leading-tight">
         Squirrels Go Nuts
         <span class="block text-squirrel drop-shadow-[0_2px_0_rgba(62,39,35,0.12)]">Logic Challenge</span>
       </h1>
 
       <!-- Cute Inline Acorn SVG -->
-      <svg class="hidden sm:block w-11 h-11 drop-shadow-sm shrink-0 -rotate-12" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Acorn">
-        <path d="M32 6C34 10 34 13 32 16" stroke="#3E2723" stroke-width="4" stroke-linecap="round"/>
-        <path d="M14 28C14 44 24 56 32 58C40 56 50 44 50 28H14Z" fill="#F58220" stroke="#3E2723" stroke-width="3.5" stroke-linejoin="round"/>
-        <path d="M10 27C10 15 54 15 54 27C44 31 20 31 10 27Z" fill="#8D5524" stroke="#3E2723" stroke-width="3.5" stroke-linejoin="round"/>
+      <svg class="hidden sm:block w-10 h-10 drop-shadow-sm shrink-0 -rotate-12" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Acorn">
+        <path d="M32 6C34 6 36 10 35 15" stroke="#3E2723" stroke-width="4" stroke-linecap="round" />
+        <path d="M14 28C14 44 22 54 32 58C42 54 50 44 50 28H14Z" fill="#F58220" />
+        <path d="M14 28C14 44 22 54 32 58V28H14Z" fill="#FFA94D" opacity="0.35" />
+        <path d="M10 26C10 15 20 12 32 12C44 12 54 15 54 26C54 29 10 29 10 26Z" fill="#5D4037" />
+        <path d="M18 18L24 26M30 14L34 26M42 16L46 26" stroke="#3E2723" stroke-width="2" stroke-linecap="round" opacity="0.45" />
       </svg>
     </div>
 
     <!-- Quote Banner from Poster -->
-    <div class="inline-flex flex-wrap items-center justify-center gap-2 mt-2 px-5 py-2 rounded-2xl bg-white/90 border-2 border-squirrel/30 shadow-sm">
-      <p class="text-sm sm:text-lg font-semibold text-chocoSoft">
+    <div class="inline-flex flex-wrap items-center justify-center gap-2 mt-1.5 px-4 py-1.5 rounded-2xl bg-white/90 border-2 border-squirrel/30 shadow-sm">
+      <p class="text-xs sm:text-base font-semibold text-chocoSoft">
         “AI ขับเคลื่อนด้วย <span class="text-squirrel font-bold">Data</span> แต่ฐานนี้ขับเคลื่อนด้วย<span class="text-acorn font-bold">น้ำตาเธอ</span> 🧡 <span class="font-fredoka text-squirrelDark font-bold">CS</span>”
       </p>
     </div>
   </header>
 
-  <!-- Collapsible Booth Staff Settings Panel -->
-  <section id="settingsPanel" class="hidden max-w-5xl mx-auto px-4 sm:px-6 mb-6">
-    <div class="bg-white rounded-3xl border-2 border-squirrel/35 shadow-card p-5 sm:p-6">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-creamDark">
-        <div>
-          <h2 class="text-lg sm:text-xl font-bold text-choco flex items-center gap-2">
-            <span>⚙️</span> ตั้งค่าตัวเลือกบนวงล้อ (สำหรับทีมงานบูธ)
-          </h2>
-          <p class="text-xs sm:text-sm text-chocoSoft/80">เพิ่ม ลบ หรือแก้ไขเวลาบนวงล้อได้ทันที (ข้อมูลจะถูกบันทึกไว้ในเครื่องนี้)</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="resetDefaultsBtn" type="button"
-            class="text-xs sm:text-sm font-medium px-3 py-1.5 rounded-xl border border-acorn/30 text-acorn hover:bg-creamDark transition cursor-pointer">
-            🔄 คืนค่าเริ่มต้น
-          </button>
-          <button id="closeSettingsBtn" type="button"
-            class="text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-xl bg-creamDark text-choco hover:bg-squirrelLight/40 transition cursor-pointer">
-            ปิดแผง
-          </button>
-        </div>
-      </div>
-
-      <!-- Add New Option Form -->
-      <form id="addOptionForm" class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-5">
-        <div class="sm:col-span-5">
-          <label class="block text-xs font-semibold text-chocoSoft mb-1">ชื่อช่องบนวงล้อ</label>
-          <input id="newOptionLabel" type="text" maxlength="20" placeholder="เช่น 75 วินาที หรือ โบนัส +30 วิ"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-cream border-2 border-creamDark focus:border-squirrel focus:outline-none text-sm font-medium" required />
-        </div>
-        <div class="sm:col-span-4">
-          <label class="block text-xs font-semibold text-chocoSoft mb-1">เวลา (วินาที) — ใส่ 0 หากให้กรรมการกำหนดเอง</label>
-          <input id="newOptionSeconds" type="number" min="0" max="3600" placeholder="เช่น 75"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-cream border-2 border-creamDark focus:border-squirrel focus:outline-none text-sm font-medium" required />
-        </div>
-        <div class="sm:col-span-3 flex items-end">
-          <button type="submit"
-            class="w-full py-2.5 px-4 rounded-xl bg-squirrel hover:bg-squirrelDark text-white font-bold text-sm shadow transition cursor-pointer">
-            + เพิ่มช่อง
-          </button>
-        </div>
-      </form>
-
-      <!-- Current Options List -->
-      <div id="optionsList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
-    </div>
-  </section>
-
   <!-- Main Workspace: Wheel + Timer -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 pb-10">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pb-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start">
 
       <!-- LEFT: Spinning Wheel Card -->
-      <section class="lg:col-span-6 bg-white rounded-[2rem] border-2 border-squirrel/25 shadow-card p-5 sm:p-7 flex flex-col items-center">
-        <div class="w-full flex items-center justify-between mb-3">
-          <h2 class="text-lg sm:text-xl font-bold text-choco flex items-center gap-2">
+      <section class="lg:col-span-6 bg-white rounded-[2rem] border-2 border-squirrel/25 shadow-card p-4 sm:p-5 flex flex-col items-center">
+        <div class="w-full flex items-center justify-between mb-2">
+          <h2 class="text-base sm:text-lg font-bold text-choco flex items-center gap-2">
             <span>🎡</span> วงล้อสุ่มเวลาเล่นเกม
           </h2>
           <span id="segmentCountBadge" class="text-xs font-semibold bg-creamDark text-acorn px-3 py-1 rounded-full">
@@ -284,120 +245,117 @@
         </div>
 
         <!-- Wheel Container -->
-        <div class="relative w-full max-w-[380px] sm:max-w-[420px] aspect-square flex items-center justify-center my-2">
+        <div class="lcd-wheel-box relative w-full max-w-[340px] sm:max-w-[360px] lg:max-w-[420px] aspect-square flex items-center justify-center my-1.5">
           <!-- Outer Decorative Ring -->
-          <div class="absolute inset-0 rounded-full bg-gradient-to-br from-squirrelLight via-squirrel to-acorn shadow-xl p-2.5">
-            <div class="w-full h-full rounded-full bg-choco p-1.5">
-              <!-- Canvas Wrapper -->
-              <div class="relative w-full h-full rounded-full overflow-hidden bg-cream">
-                <canvas id="wheelCanvas" class="w-full h-full block"></canvas>
-              </div>
+          <div class="absolute inset-0 rounded-full bg-gradient-to-br from-squirrel via-acorn to-choco p-2.5 shadow-xl">
+            <div class="w-full h-full rounded-full bg-creamDark flex items-center justify-center overflow-hidden">
+              <canvas id="wheelCanvas" class="w-full h-full block"></canvas>
             </div>
           </div>
 
-          <!-- Top Pointer -->
-          <div id="wheelPointer" class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 drop-shadow-md pointer-events-none">
-            <svg width="48" height="52" viewBox="0 0 48 52" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M24 50L5 14C2 8 6.5 2 13 2H35C41.5 2 46 8 43 14L24 50Z" fill="#E53935" stroke="#3E2723" stroke-width="4" stroke-linejoin="round"/>
-              <circle cx="24" cy="14" r="6" fill="#FFF9F0" stroke="#3E2723" stroke-width="3"/>
+          <!-- Top Pointer Needle -->
+          <div id="wheelPointer" class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 origin-top drop-shadow-md">
+            <svg width="42" height="48" viewBox="0 0 44 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22 48L4 12C2 8 5 2 10 2H34C39 2 42 8 40 12L22 48Z" fill="#3E2723" stroke="#FFF8F0" stroke-width="3" />
+              <circle cx="22" cy="14" r="6" fill="#F58220" />
             </svg>
           </div>
 
           <!-- Center Hub Button -->
           <button id="centerSpinBtn" type="button"
-            class="absolute z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-b from-cream to-creamDark border-4 border-choco shadow-lg flex flex-col items-center justify-center hover:scale-105 active:scale-95 transition cursor-pointer"
+            class="absolute z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-choco border-4 border-cream shadow-lg flex flex-col items-center justify-center text-cream hover:scale-105 active:scale-95 transition cursor-pointer"
             title="กดเพื่อหมุนวงล้อ">
             <span class="text-xl sm:text-2xl leading-none">🌰</span>
-            <span class="text-[10px] sm:text-xs font-extrabold text-choco leading-tight mt-0.5">SPIN</span>
+            <span class="text-[10px] sm:text-xs font-bold tracking-wider mt-0.5 text-squirrelLight">SPIN</span>
           </button>
         </div>
 
         <!-- Spin Action Button -->
         <button id="spinBtn" type="button"
-          class="game-btn game-btn-primary mt-5 w-full max-w-sm py-3.5 sm:py-4 px-8 rounded-2xl bg-gradient-to-b from-squirrelLight to-squirrel hover:from-squirrel hover:to-squirrelDark text-white font-extrabold text-xl sm:text-2xl tracking-wide shadow-btn flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
+          class="game-btn game-btn-primary mt-3 w-full max-w-sm py-3 sm:py-3.5 px-8 rounded-2xl bg-gradient-to-b from-squirrelLight to-squirrel hover:from-squirrel hover:to-squirrelDark text-white font-extrabold text-xl tracking-wide shadow-btn flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
           <span>🎲</span>
           <span id="spinBtnText">หมุนวงล้อ!</span>
         </button>
 
         <!-- Result Callout -->
-        <div id="resultBanner" class="mt-4 w-full max-w-sm text-center px-4 py-2.5 rounded-2xl bg-cream border-2 border-dashed border-squirrel/35 text-sm sm:text-base font-medium text-chocoSoft transition-all">
+        <div id="resultBanner" class="mt-3 w-full max-w-sm text-center px-4 py-2 rounded-2xl bg-cream border-2 border-dashed border-squirrel/35 text-sm font-medium text-chocoSoft transition-all">
           กดปุ่ม <strong class="text-squirrel">“หมุนวงล้อ!”</strong> เพื่อสุ่มเวลาท้าทายได้เลย!
         </div>
       </section>
 
       <!-- RIGHT: Countdown Timer + History -->
-      <section class="lg:col-span-6 flex flex-col gap-6">
+      <section class="lg:col-span-6 flex flex-col gap-4">
 
         <!-- Countdown Timer Card -->
-        <div id="timerCard" class="bg-white rounded-[2rem] border-2 border-squirrel/25 shadow-card p-5 sm:p-7 transition-colors">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <h2 class="text-lg sm:text-xl font-bold text-choco flex items-center gap-2">
+        <div id="timerCard" class="bg-white rounded-[2rem] border-2 border-squirrel/25 shadow-card p-4 sm:p-5 transition-colors">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="text-base sm:text-lg font-bold text-choco flex items-center gap-2">
               <span>⏱️</span> นาฬิกาจับเวลาถอยหลัง
             </h2>
-            <span id="timerStatusBadge" class="text-xs sm:text-sm font-bold px-3.5 py-1 rounded-full bg-creamDark text-chocoSoft">
+            <span id="timerStatusBadge" class="text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-creamDark text-chocoSoft">
               พร้อมเริ่มเกม
             </span>
           </div>
 
           <!-- Huge Projector-Ready Digits -->
-          <div class="relative rounded-3xl bg-gradient-to-b from-cream to-creamDark/70 border-2 border-choco/10 py-7 sm:py-9 px-4 text-center overflow-hidden">
-            <div id="timerDisplay" class="font-fredoka text-6xl sm:text-8xl font-bold text-choco tracking-wider leading-none select-none transition-colors">
+          <div class="relative rounded-3xl bg-gradient-to-b from-cream to-creamDark/70 border-2 border-choco/10 py-5 sm:py-6 px-4 text-center overflow-hidden">
+            <div id="timerDisplay" class="lcd-timer-digits font-fredoka text-6xl sm:text-7xl lg:text-8xl font-bold text-choco tracking-wider leading-none select-none transition-colors">
               01:00
             </div>
-            <p id="timerSubLabel" class="mt-2 text-sm sm:text-base font-medium text-acorn">
+            <p id="timerSubLabel" class="mt-1.5 text-sm font-medium text-acorn">
               เวลาตั้งต้น: 60 วินาที
             </p>
           </div>
 
           <!-- Progress Bar -->
-          <div class="mt-5">
-            <div class="w-full h-4 sm:h-5 bg-creamDark rounded-full overflow-hidden p-0.5 border border-choco/10">
+          <div class="mt-3.5">
+            <div class="w-full h-3.5 sm:h-4 bg-creamDark rounded-full overflow-hidden p-0.5 border border-choco/10">
               <div id="progressBar"
                 class="h-full rounded-full bg-gradient-to-r from-squirrelLight via-squirrel to-acorn transition-all duration-300 ease-linear"
                 style="width: 100%;">
               </div>
             </div>
-            <div class="flex justify-between text-xs font-medium text-chocoSoft/70 mt-1.5">
+            <div class="flex justify-between text-xs font-medium text-chocoSoft/70 mt-1">
               <span>0%</span>
               <span id="progressPercent">100%</span>
             </div>
           </div>
 
           <!-- Primary Timer Controls -->
-          <div class="grid grid-cols-3 gap-2.5 sm:gap-3 mt-5">
+          <div class="grid grid-cols-3 gap-2.5 mt-3.5">
             <button id="startTimerBtn" type="button"
-              class="game-btn game-btn-primary py-3 sm:py-3.5 rounded-2xl bg-gradient-to-b from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-bold text-base sm:text-lg shadow-[0_5px_0_#047857] flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+              class="game-btn game-btn-primary py-3 rounded-2xl bg-gradient-to-b from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-bold text-base sm:text-lg shadow-[0_5px_0_#047857] flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
               <span>▶️</span> <span>เริ่ม</span>
             </button>
             <button id="pauseTimerBtn" type="button"
-              class="game-btn game-btn-dark py-3 sm:py-3.5 rounded-2xl bg-gradient-to-b from-amber-400 to-squirrel hover:from-squirrel hover:to-squirrelDark text-white font-bold text-base sm:text-lg shadow-[0_5px_0_#C45E08] flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+              class="game-btn game-btn-dark py-3 rounded-2xl bg-gradient-to-b from-amber-400 to-squirrel hover:from-squirrel hover:to-squirrelDark text-white font-bold text-base sm:text-lg shadow-[0_5px_0_#C45E08] flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed" disabled>
               <span>⏸️</span> <span>หยุด</span>
             </button>
             <button id="resetTimerBtn" type="button"
-              class="game-btn game-btn-dark py-3 sm:py-3.5 rounded-2xl bg-choco hover:bg-chocoSoft text-cream font-bold text-base sm:text-lg shadow-btnDark flex items-center justify-center gap-1.5 cursor-pointer">
+              class="game-btn game-btn-dark py-3 rounded-2xl bg-choco hover:bg-chocoSoft text-cream font-bold text-base sm:text-lg shadow-btnDark flex items-center justify-center gap-1.5 cursor-pointer">
               <span>🔄</span> <span>รีเซ็ต</span>
             </button>
           </div>
 
           <!-- Quick Manual Time Adjustments -->
-          <div class="mt-5 pt-4 border-t border-creamDark">
+          <div class="mt-3.5 pt-3 border-t border-creamDark">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs sm:text-sm font-semibold text-chocoSoft">ปรับเวลาเองด่วน (สำหรับกรรมการ):</span>
               <div class="flex flex-wrap items-center gap-1.5">
-                <button type="button" data-adjust="-15" class="adjust-btn px-2.5 py-1 rounded-xl bg-creamDark hover:bg-squirrelLight/40 text-choco text-xs sm:text-sm font-bold transition cursor-pointer">-15วิ</button>
-                <button type="button" data-adjust="+15" class="adjust-btn px-2.5 py-1 rounded-xl bg-creamDark hover:bg-squirrelLight/40 text-choco text-xs sm:text-sm font-bold transition cursor-pointer">+15วิ</button>
-                <button type="button" data-adjust="+30" class="adjust-btn px-2.5 py-1 rounded-xl bg-creamDark hover:bg-squirrelLight/40 text-choco text-xs sm:text-sm font-bold transition cursor-pointer">+30วิ</button>
-                <button type="button" data-set="60" class="set-btn px-2.5 py-1 rounded-xl border border-squirrel/35 text-squirrelDark hover:bg-squirrel hover:text-white text-xs sm:text-sm font-bold transition cursor-pointer">1 นาที</button>
-                <button type="button" data-set="120" class="set-btn px-2.5 py-1 rounded-xl border border-squirrel/35 text-squirrelDark hover:bg-squirrel hover:text-white text-xs sm:text-sm font-bold transition cursor-pointer">2 นาที</button>
+                <button type="button" data-adjust="-15" class="adjust-btn px-2.5 py-1.5 rounded-xl bg-creamDark hover:bg-squirrelLight/40 text-choco text-xs sm:text-sm font-bold transition cursor-pointer">-15วิ</button>
+                <button type="button" data-adjust="+15" class="adjust-btn px-2.5 py-1.5 rounded-xl bg-creamDark hover:bg-squirrelLight/40 text-choco text-xs sm:text-sm font-bold transition cursor-pointer">+15วิ</button>
+                <button type="button" data-adjust="+30" class="adjust-btn px-2.5 py-1.5 rounded-xl bg-creamDark hover:bg-squirrelLight/40 text-choco text-xs sm:text-sm font-bold transition cursor-pointer">+30วิ</button>
+                <button type="button" data-set="60" class="set-btn px-2.5 py-1.5 rounded-xl border border-squirrel/35 text-squirrelDark hover:bg-squirrel hover:text-white text-xs sm:text-sm font-bold transition cursor-pointer">1 นาที</button>
+                <button type="button" data-set="120" class="set-btn px-2.5 py-1.5 rounded-xl border border-squirrel/35 text-squirrelDark hover:bg-squirrel hover:text-white text-xs sm:text-sm font-bold transition cursor-pointer">2 นาที</button>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Spin History Card -->
-        <div class="bg-white rounded-[2rem] border-2 border-squirrel/25 shadow-card p-5 sm:p-6">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="text-base sm:text-lg font-bold text-choco flex items-center gap-2">
+        <div class="bg-white rounded-[2rem] border-2 border-squirrel/25 shadow-card p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-base font-bold text-choco flex items-center gap-2">
               <span>📜</span> ประวัติเวลาที่สุ่มได้ล่าสุด
             </h3>
             <button id="clearHistoryBtn" type="button"
@@ -405,7 +363,7 @@
               ล้างประวัติ
             </button>
           </div>
-          <div id="historyList" class="flex flex-wrap gap-2 max-h-36 overflow-y-auto pr-1">
+          <div id="historyList" class="flex flex-wrap gap-2 max-h-24 overflow-y-auto pr-1">
             <span class="text-sm text-chocoSoft/60 italic">ยังไม่มีประวัติการหมุนวงล้อ</span>
           </div>
         </div>
@@ -414,60 +372,20 @@
     </div>
   </main>
 
-  <!-- Custom Judge Choice Modal (for "ตามใจกรรมการ") -->
-  <div id="judgeModal" class="hidden fixed inset-0 z-50 bg-choco/55 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl border-4 border-squirrel shadow-2xl max-w-md w-full p-6 text-center">
-      <div class="text-5xl mb-2">👑🐿️</div>
-      <h3 class="text-2xl font-extrabold text-choco">สุ่มได้ช่องพิเศษ! “ตามใจกรรมการ”</h3>
-      <p class="text-sm sm:text-base text-chocoSoft mt-1 mb-5">
-        ให้กรรมการบูธเลือกเวลาที่ต้องการให้ผู้เล่นท้าทายได้เลยครับ
-      </p>
-      <div class="grid grid-cols-3 gap-2 mb-4">
-        <button type="button" data-judge="30" class="judge-preset py-2.5 rounded-xl bg-cream hover:bg-squirrelLight/40 border-2 border-squirrel/30 font-bold text-choco cursor-pointer">30 วิ</button>
-        <button type="button" data-judge="60" class="judge-preset py-2.5 rounded-xl bg-cream hover:bg-squirrelLight/40 border-2 border-squirrel/30 font-bold text-choco cursor-pointer">60 วิ</button>
-        <button type="button" data-judge="90" class="judge-preset py-2.5 rounded-xl bg-cream hover:bg-squirrelLight/40 border-2 border-squirrel/30 font-bold text-choco cursor-pointer">90 วิ</button>
-      </div>
-      <div class="flex items-center gap-2 mb-5">
-        <input id="judgeCustomInput" type="number" min="5" max="3600" value="75"
-          class="flex-1 px-4 py-2.5 rounded-xl bg-cream border-2 border-creamDark focus:border-squirrel focus:outline-none text-center font-bold text-lg text-choco" />
-        <span class="text-sm font-semibold text-chocoSoft">วินาที</span>
-      </div>
-      <button id="judgeConfirmBtn" type="button"
-        class="w-full py-3 rounded-2xl bg-squirrel hover:bg-squirrelDark text-white font-bold text-lg shadow-btn transition cursor-pointer">
-        ตั้งเวลานี้เลย!
-      </button>
-    </div>
-  </div>
-
-  <!-- Time's Up Modal -->
-  <div id="timeUpModal" class="hidden fixed inset-0 z-50 bg-choco/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl border-4 border-red-500 shadow-2xl max-w-sm w-full p-6 text-center">
-      <div class="text-6xl mb-2 animate-bounce">⏰</div>
-      <h3 class="text-3xl font-extrabold text-red-600">หมดเวลาแล้ว!</h3>
-      <p class="text-base text-chocoSoft mt-2 mb-5">
-        มาดูกันว่ากระรอกเก็บลูกโอ๊คลงหลุมได้ครบหรือยัง! 🌰
-      </p>
-      <button id="closeTimeUpBtn" type="button"
-        class="w-full py-3 rounded-2xl bg-choco hover:bg-chocoSoft text-cream font-bold text-lg shadow-btnDark transition cursor-pointer">
-        ตกลง (ปิดแจ้งเตือน)
-      </button>
-    </div>
-  </div>
-
   <!-- Footer -->
-  <footer class="mt-4 bg-white/80 border-t-2 border-squirrel/20 py-6 px-4 sm:px-6">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+  <footer class="mt-2 bg-white/80 border-t-2 border-squirrel/20 py-4 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
       <div>
-        <p class="font-bold text-choco text-sm sm:text-base">
+        <p class="font-bold text-choco text-xs sm:text-sm">
           สาขาวิชาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยเทคโนโลยีราชมงคลตะวันออก (CS - RMUTTO)
         </p>
-        <p class="text-xs sm:text-sm text-chocoSoft/80 mt-0.5">
+        <p class="text-[11px] sm:text-xs text-chocoSoft/80 mt-0.5">
           เกม Squirrels Go Nuts Logic Challenge • งานเกษตรแฟร์บางพระ 2026
         </p>
       </div>
       <a href="https://www.facebook.com/ComSciBPRMUTTO"
         target="_blank" rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1877F2] hover:bg-[#1465CC] text-white font-semibold text-sm shadow-md transition hover:-translate-y-0.5">
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1877F2] hover:bg-[#1465CC] text-white font-semibold text-xs sm:text-sm shadow-md transition hover:-translate-y-0.5">
         <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
         </svg>
@@ -476,99 +394,153 @@
     </div>
   </footer>
 
+  <!-- MODAL 1: Settings / Booth Staff Customization -->
+  <div id="settingsModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-choco/55 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl border-2 border-squirrel/30 shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 bg-cream border-b border-creamDark flex items-center justify-between">
+        <h3 class="text-lg font-bold text-choco flex items-center gap-2">
+          <span>⚙️</span> ตั้งค่าตัวเลือกบนวงล้อ (ทีมงานบูธ)
+        </h3>
+        <button id="closeSettingsBtn" type="button" class="w-8 h-8 rounded-full hover:bg-creamDark text-choco flex items-center justify-center font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5">
+        <!-- Add New Segment Form -->
+        <form id="addSegmentForm" class="bg-cream p-4 rounded-2xl border border-squirrel/20 space-y-3">
+          <p class="text-sm font-bold text-choco">เพิ่มตัวเลือกเวลาใหม่</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="newLabelInput" class="block text-xs font-medium text-chocoSoft mb-1">ข้อความบนวงล้อ</label>
+              <input id="newLabelInput" type="text" placeholder="เช่น 2 นาที 30 วิ" required
+                class="w-full px-3 py-2 rounded-xl border border-choco/20 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-squirrel" />
+            </div>
+            <div>
+              <label for="newSecondsInput" class="block text-xs font-medium text-chocoSoft mb-1">เวลา (วินาที) • ใส่ 0 = ตามใจกรรมการ</label>
+              <input id="newSecondsInput" type="number" min="0" max="1800" step="5" value="90" required
+                class="w-full px-3 py-2 rounded-xl border border-choco/20 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-squirrel" />
+            </div>
+          </div>
+          <button type="submit"
+            class="w-full py-2.5 rounded-xl bg-squirrel hover:bg-squirrelDark text-white font-bold text-sm transition cursor-pointer">
+            + เพิ่มลงในวงล้อ
+          </button>
+        </form>
+
+        <!-- Current Segments List -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <p class="text-sm font-bold text-choco">รายการปัจจุบัน</p>
+            <button id="restoreDefaultsBtn" type="button" class="text-xs font-semibold text-acorn hover:text-squirrel cursor-pointer">
+              คืนค่าเริ่มต้น
+            </button>
+          </div>
+          <ul id="segmentsList" class="space-y-2"></ul>
+        </div>
+      </div>
+
+      <div class="px-6 py-3 bg-cream border-t border-creamDark text-right">
+        <button id="doneSettingsBtn" type="button" class="px-5 py-2 rounded-xl bg-choco hover:bg-chocoSoft text-cream font-bold text-sm cursor-pointer">
+          เสร็จสิ้น
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Judge's Choice ("ตามใจกรรมการ") -->
+  <div id="judgeModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-choco/55 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl border-4 border-squirrel shadow-2xl w-full max-w-md p-6 text-center">
+      <div class="text-5xl mb-2">👑</div>
+      <h3 class="text-2xl font-bold text-choco">ว้าว! ได้ช่อง “ตามใจกรรมการ”</h3>
+      <p class="text-sm text-chocoSoft mt-1 mb-5">ให้พี่ ๆ กรรมการ CS - RMUTTO เลือกเวลาพิเศษให้ผู้เล่นได้เลย!</p>
+
+      <div class="grid grid-cols-3 gap-2 mb-4">
+        <button type="button" data-judge="30" class="judge-preset py-2.5 rounded-xl bg-creamDark hover:bg-squirrel hover:text-white font-bold text-choco transition cursor-pointer">30 วินาที</button>
+        <button type="button" data-judge="60" class="judge-preset py-2.5 rounded-xl bg-creamDark hover:bg-squirrel hover:text-white font-bold text-choco transition cursor-pointer">1 นาที</button>
+        <button type="button" data-judge="90" class="judge-preset py-2.5 rounded-xl bg-creamDark hover:bg-squirrel hover:text-white font-bold text-choco transition cursor-pointer">1.5 นาที</button>
+        <button type="button" data-judge="120" class="judge-preset py-2.5 rounded-xl bg-creamDark hover:bg-squirrel hover:text-white font-bold text-choco transition cursor-pointer">2 นาที</button>
+        <button type="button" data-judge="180" class="judge-preset py-2.5 rounded-xl bg-creamDark hover:bg-squirrel hover:text-white font-bold text-choco transition cursor-pointer">3 นาที</button>
+        <button type="button" data-judge="240" class="judge-preset py-2.5 rounded-xl bg-creamDark hover:bg-squirrel hover:text-white font-bold text-choco transition cursor-pointer">4 นาที</button>
+      </div>
+
+      <div class="flex items-center gap-2 mb-4">
+        <input id="judgeCustomSeconds" type="number" min="5" max="1800" value="75"
+          class="flex-1 px-4 py-2.5 rounded-xl border-2 border-squirrel/35 text-center font-bold text-choco focus:outline-none focus:ring-2 focus:ring-squirrel" />
+        <span class="text-sm font-semibold text-chocoSoft">วินาที</span>
+        <button id="judgeApplyCustomBtn" type="button"
+          class="px-4 py-2.5 rounded-xl bg-squirrel hover:bg-squirrelDark text-white font-bold cursor-pointer">
+          ตกลง
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Time's Up Notification -->
+  <div id="timesUpModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-choco/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-[2rem] border-4 border-red-500 shadow-2xl w-full max-w-md p-7 text-center urgent-pulse">
+      <div class="text-6xl mb-3">⏰</div>
+      <h3 class="font-fredoka text-4xl font-bold text-red-600">หมดเวลา! (TIME'S UP)</h3>
+      <p class="text-base text-chocoSoft mt-2 mb-6">
+        “AI ขับเคลื่อนด้วย Data แต่ฐานนี้ขับเคลื่อนด้วยน้ำตาเธอ” 🧡
+      </p>
+      <button id="closeTimesUpBtn" type="button"
+        class="w-full py-3.5 rounded-2xl bg-choco hover:bg-chocoSoft text-cream font-bold text-lg shadow-btnDark cursor-pointer">
+        หยุดเสียง / ปิดแจ้งเตือน
+      </button>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // 1. DEFAULT DATA & STATE
     // =========================================================================
-    const DEFAULT_OPTIONS = [
+    const DEFAULT_SEGMENTS = [
       { label: '30 วินาที', seconds: 30, color: '#F58220', textColor: '#FFFFFF' },
-      { label: '45 วินาที', seconds: 45, color: '#FFF0DC', textColor: '#3E2723' },
-      { label: '60 วินาที', seconds: 60, color: '#FF9F43', textColor: '#3E2723' },
-      { label: '90 วินาที', seconds: 90, color: '#8D5524', textColor: '#FFFFFF' },
-      { label: '120 วินาที', seconds: 120, color: '#F58220', textColor: '#FFFFFF' },
-      { label: '150 วินาที', seconds: 150, color: '#FFF0DC', textColor: '#3E2723' },
-      { label: '180 วินาที', seconds: 180, color: '#FF9F43', textColor: '#3E2723' },
-      { label: 'ตามใจกรรมการ', seconds: 0, color: '#4A2C1D', textColor: '#FFD6A5' },
+      { label: '45 วินาที', seconds: 45, color: '#FDE6C4', textColor: '#3E2723' },
+      { label: '1 นาที', seconds: 60, color: '#D9680C', textColor: '#FFFFFF' },
+      { label: '1 นาที 30 วิ', seconds: 90, color: '#FFA94D', textColor: '#3E2723' },
+      { label: '2 นาที', seconds: 120, color: '#9C5A25', textColor: '#FFFFFF' },
+      { label: '3 นาที', seconds: 180, color: '#F6EADF', textColor: '#3E2723' },
+      { label: 'ตามใจกรรมการ', seconds: 0, color: '#3E2723', textColor: '#FFE0B2', isJudge: true },
+      { label: '1 นาที', seconds: 60, color: '#F58220', textColor: '#FFFFFF' },
     ];
 
-    const SLICE_PALETTE = [
-      { bg: '#F58220', text: '#FFFFFF' },
-      { bg: '#FFF0DC', text: '#3E2723' },
-      { bg: '#FF9F43', text: '#3E2723' },
-      { bg: '#8D5524', text: '#FFFFFF' },
-      { bg: '#E67E22', text: '#FFFFFF' },
-      { bg: '#4A2C1D', text: '#FFD6A5' },
+    const PALETTE = [
+      { color: '#F58220', textColor: '#FFFFFF' },
+      { color: '#FDE6C4', textColor: '#3E2723' },
+      { color: '#D9680C', textColor: '#FFFFFF' },
+      { color: '#FFA94D', textColor: '#3E2723' },
+      { color: '#9C5A25', textColor: '#FFFFFF' },
+      { color: '#F6EADF', textColor: '#3E2723' },
+      { color: '#3E2723', textColor: '#FFE0B2' },
     ];
 
-    const STORAGE_KEY = 'cs_rmutto_squirrel_wheel_options_v1';
-    let wheelOptions = loadOptions();
+    let segments = loadSegments();
     let historyItems = [];
     let isMuted = false;
 
-    // Wheel physics state
+    // Wheel Physics State
     let currentAngle = 0; // radians
     let isSpinning = false;
     let lastTickIndex = -1;
 
-    // Timer state
-    let totalDuration = 60;
+    // Timer State
+    let totalSeconds = 60;
     let remainingSeconds = 60;
     let timerInterval = null;
     let isTimerRunning = false;
 
-    // DOM Elements
-    const wheelCanvas = document.getElementById('wheelCanvas');
-    const wheelCtx = wheelCanvas.getContext('2d');
-    const wheelPointer = document.getElementById('wheelPointer');
-    const spinBtn = document.getElementById('spinBtn');
-    const spinBtnText = document.getElementById('spinBtnText');
-    const centerSpinBtn = document.getElementById('centerSpinBtn');
-    const resultBanner = document.getElementById('resultBanner');
-    const segmentCountBadge = document.getElementById('segmentCountBadge');
-
-    const timerCard = document.getElementById('timerCard');
-    const timerDisplay = document.getElementById('timerDisplay');
-    const timerSubLabel = document.getElementById('timerSubLabel');
-    const timerStatusBadge = document.getElementById('timerStatusBadge');
-    const progressBar = document.getElementById('progressBar');
-    const progressPercent = document.getElementById('progressPercent');
-    const startTimerBtn = document.getElementById('startTimerBtn');
-    const pauseTimerBtn = document.getElementById('pauseTimerBtn');
-    const resetTimerBtn = document.getElementById('resetTimerBtn');
-
-    const historyList = document.getElementById('historyList');
-    const clearHistoryBtn = document.getElementById('clearHistoryBtn');
-
-    const muteBtn = document.getElementById('muteBtn');
-    const muteIcon = document.getElementById('muteIcon');
-    const muteText = document.getElementById('muteText');
-
-    const settingsPanel = document.getElementById('settingsPanel');
-    const toggleSettingsBtn = document.getElementById('toggleSettingsBtn');
-    const closeSettingsBtn = document.getElementById('closeSettingsBtn');
-    const addOptionForm = document.getElementById('addOptionForm');
-    const newOptionLabel = document.getElementById('newOptionLabel');
-    const newOptionSeconds = document.getElementById('newOptionSeconds');
-    const optionsList = document.getElementById('optionsList');
-    const resetDefaultsBtn = document.getElementById('resetDefaultsBtn');
-
-    const judgeModal = document.getElementById('judgeModal');
-    const judgeCustomInput = document.getElementById('judgeCustomInput');
-    const judgeConfirmBtn = document.getElementById('judgeConfirmBtn');
-
-    const timeUpModal = document.getElementById('timeUpModal');
-    const closeTimeUpBtn = document.getElementById('closeTimeUpBtn');
-
     // =========================================================================
-    // 2. WEB AUDIO API (No external files required)
+    // 2. AUDIO ENGINE (Web Audio API - No external sound files needed)
     // =========================================================================
     let audioCtx = null;
+    let alarmStopTimer = null;
 
-    function ensureAudio() {
-      if (isMuted) return null;
+    function getAudioCtx() {
       if (!audioCtx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (AudioContext) audioCtx = new AudioContext();
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
       }
       if (audioCtx && audioCtx.state === 'suspended') {
         audioCtx.resume().catch(() => {});
@@ -576,349 +548,362 @@
       return audioCtx;
     }
 
+    // Unlock audio on first user interaction so browser never blocks the Time's Up alarm
+    ['click', 'touchstart', 'keydown'].forEach((evt) => {
+      window.addEventListener(evt, () => {
+        getAudioCtx();
+      }, { once: true, passive: true });
+    });
+
     function playTickSound() {
-      const ctx = ensureAudio();
+      if (isMuted) return;
+      const ctx = getAudioCtx();
       if (!ctx) return;
-      const now = ctx.currentTime;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = 'triangle';
-      osc.frequency.setValueAtTime(680, now);
-      osc.frequency.exponentialRampToValueAtTime(220, now + 0.045);
-      gain.gain.setValueAtTime(0.14, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.frequency.setValueAtTime(700, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(220, ctx.currentTime + 0.045);
+      gain.gain.setValueAtTime(0.14, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
       osc.connect(gain);
       gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.055);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.05);
     }
 
     function playWinSound() {
-      const ctx = ensureAudio();
+      if (isMuted) return;
+      const ctx = getAudioCtx();
       if (!ctx) return;
-      const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
-      notes.forEach((freq, idx) => {
-        const now = ctx.currentTime + idx * 0.09;
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, i) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.18, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+        const start = ctx.currentTime + i * 0.09;
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.18, start);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.35);
         osc.connect(gain);
         gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.36);
+        osc.start(start);
+        osc.stop(start + 0.38);
       });
     }
 
-    function playCountdownBeep(isLastThree = false) {
-      const ctx = ensureAudio();
+    function playCountdownBeep(isUrgent = false) {
+      if (isMuted) return;
+      const ctx = getAudioCtx();
       if (!ctx) return;
-      const now = ctx.currentTime;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      osc.type = isLastThree ? 'square' : 'sine';
-      osc.frequency.setValueAtTime(isLastThree ? 880 : 660, now);
-      gain.gain.setValueAtTime(isLastThree ? 0.12 : 0.10, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(isUrgent ? 920 : 620, ctx.currentTime);
+      gain.gain.setValueAtTime(isUrgent ? 0.16 : 0.1, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
       osc.connect(gain);
       gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.15);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.14);
     }
 
-    function playTimeUpSound() {
-      const ctx = ensureAudio();
-      if (!ctx) return;
-      for (let i = 0; i < 3; i++) {
-        const base = ctx.currentTime + i * 0.32;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(820, base);
-        osc.frequency.setValueAtTime(620, base + 0.12);
-        gain.gain.setValueAtTime(0.15, base);
-        gain.gain.exponentialRampToValueAtTime(0.001, base + 0.28);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(base);
-        osc.stop(base + 0.29);
+    function stopTimesUpAlarm() {
+      if (alarmStopTimer) {
+        clearInterval(alarmStopTimer);
+        alarmStopTimer = null;
       }
     }
 
-    // Mute toggle
-    muteBtn.addEventListener('click', () => {
-      isMuted = !isMuted;
-      muteIcon.textContent = isMuted ? '🔇' : '🔊';
-      muteText.textContent = isMuted ? 'ปิดเสียงแล้ว' : 'เสียงเปิดอยู่';
-    });
+    function playAlarmBurst() {
+      if (isMuted) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      // Loud, unmistakable booth bell + buzzer combo
+      const pattern = [
+        { freq: 880, start: 0.0, dur: 0.14, type: 'square', vol: 0.22 },
+        { freq: 1174.66, start: 0.14, dur: 0.14, type: 'square', vol: 0.22 },
+        { freq: 880, start: 0.28, dur: 0.14, type: 'square', vol: 0.22 },
+        { freq: 1318.51, start: 0.44, dur: 0.34, type: 'sawtooth', vol: 0.24 },
+      ];
+      pattern.forEach((p) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = p.type;
+        const t = ctx.currentTime + p.start;
+        osc.frequency.setValueAtTime(p.freq, t);
+        gain.gain.setValueAtTime(p.vol, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + p.dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + p.dur + 0.02);
+      });
+    }
+
+    function playTimesUpAlarm() {
+      stopTimesUpAlarm();
+      playAlarmBurst();
+      let repeats = 0;
+      alarmStopTimer = setInterval(() => {
+        repeats++;
+        if (repeats >= 3) {
+          stopTimesUpAlarm();
+          return;
+        }
+        playAlarmBurst();
+      }, 950);
+    }
 
     // =========================================================================
-    // 3. LOCAL STORAGE & OPTIONS MANAGEMENT
+    // 3. LOCAL STORAGE HELPERS
     // =========================================================================
-    function loadOptions() {
+    function loadSegments() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem('cs_rmutto_wheel_segments_v1');
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed) && parsed.length >= 2) return parsed;
         }
-      } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_OPTIONS));
+      } catch (e) {
+        // Fallback to default
+      }
+      return DEFAULT_SEGMENTS.map((s) => ({ ...s }));
     }
 
-    function saveOptions() {
+    function saveSegments() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(wheelOptions));
-      } catch (e) {}
+        localStorage.setItem('cs_rmutto_wheel_segments_v1', JSON.stringify(segments));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
     }
-
-    function renderOptionsList() {
-      segmentCountBadge.textContent = `${wheelOptions.length} ตัวเลือก`;
-      optionsList.innerHTML = '';
-
-      wheelOptions.forEach((opt, idx) => {
-        const item = document.createElement('div');
-        item.className = 'flex items-center justify-between gap-2 bg-cream rounded-xl px-3 py-2 border border-creamDark';
-        item.innerHTML = `
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="w-4 h-4 rounded-full shrink-0 border border-choco/20" style="background:${opt.color}"></span>
-            <div class="truncate">
-              <div class="text-sm font-bold text-choco truncate">${escapeHtml(opt.label)}</div>
-              <div class="text-[11px] text-chocoSoft/75">${opt.seconds > 0 ? opt.seconds + ' วินาที' : 'ให้กรรมการเลือกเอง'}</div>
-            </div>
-          </div>
-          <button type="button" data-remove="${idx}"
-            class="text-xs font-bold px-2 py-1 rounded-lg bg-white hover:bg-red-50 text-red-500 border border-red-200 transition cursor-pointer shrink-0"
-            title="ลบตัวเลือกนี้">
-            ลบ
-          </button>
-        `;
-        optionsList.appendChild(item);
-      });
-
-      optionsList.querySelectorAll('[data-remove]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          if (wheelOptions.length <= 2) {
-            resultBanner.innerHTML = '⚠️ ต้องมีอย่างน้อย <strong>2 ตัวเลือก</strong> บนวงล้อ';
-            return;
-          }
-          const idx = Number(btn.dataset.remove);
-          wheelOptions.splice(idx, 1);
-          saveOptions();
-          renderOptionsList();
-          drawWheel();
-        });
-      });
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
-    // Settings panel toggle
-    toggleSettingsBtn.addEventListener('click', () => {
-      settingsPanel.classList.toggle('hidden');
-      renderOptionsList();
-    });
-    closeSettingsBtn.addEventListener('click', () => {
-      settingsPanel.classList.add('hidden');
-    });
-
-    // Add new option
-    addOptionForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const label = newOptionLabel.value.trim();
-      const seconds = Math.max(0, Math.min(3600, parseInt(newOptionSeconds.value, 10) || 0));
-      if (!label) return;
-      const palette = SLICE_PALETTE[wheelOptions.length % SLICE_PALETTE.length];
-      wheelOptions.push({ label, seconds, color: palette.bg, textColor: palette.text });
-      saveOptions();
-      renderOptionsList();
-      drawWheel();
-      newOptionLabel.value = '';
-      newOptionSeconds.value = '';
-    });
-
-    // Reset default options
-    resetDefaultsBtn.addEventListener('click', () => {
-      wheelOptions = JSON.parse(JSON.stringify(DEFAULT_OPTIONS));
-      saveOptions();
-      renderOptionsList();
-      drawWheel();
-    });
 
     // =========================================================================
-    // 4. HTML5 CANVAS SPINNING WHEEL
+    // 4. WHEEL CANVAS RENDERING
     // =========================================================================
+    const wheelCanvas = document.getElementById('wheelCanvas');
+    const wheelCtx = wheelCanvas.getContext('2d');
+    const pointerEl = document.getElementById('wheelPointer');
+    const segmentCountBadge = document.getElementById('segmentCountBadge');
+
     function resizeWheelCanvas() {
-      const rect = wheelCanvas.getBoundingClientRect();
+      const parent = wheelCanvas.parentElement;
+      const size = Math.min(parent.clientWidth, parent.clientHeight);
       const dpr = window.devicePixelRatio || 1;
-      const size = Math.max(240, Math.round(rect.width));
       wheelCanvas.width = size * dpr;
       wheelCanvas.height = size * dpr;
+      wheelCanvas.style.width = `${size}px`;
+      wheelCanvas.style.height = `${size}px`;
       wheelCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       drawWheel();
     }
 
     function drawWheel() {
-      const size = wheelCanvas.width / (window.devicePixelRatio || 1);
+      const size = wheelCanvas.clientWidth || 340;
       const cx = size / 2;
       const cy = size / 2;
-      const radius = size / 2 - 2;
-      const count = wheelOptions.length;
-      const sliceAngle = (Math.PI * 2) / count;
+      const radius = size / 2 - 4;
+      const count = segments.length;
+      const arc = (Math.PI * 2) / count;
 
       wheelCtx.clearRect(0, 0, size, size);
 
-      for (let i = 0; i < count; i++) {
-        const opt = wheelOptions[i];
-        const startAngle = currentAngle + i * sliceAngle;
-        const endAngle = startAngle + sliceAngle;
+      segments.forEach((seg, i) => {
+        const startAngle = currentAngle + i * arc;
+        const endAngle = startAngle + arc;
 
-        // Draw slice
+        // Slice fill
         wheelCtx.beginPath();
         wheelCtx.moveTo(cx, cy);
         wheelCtx.arc(cx, cy, radius, startAngle, endAngle);
         wheelCtx.closePath();
-        wheelCtx.fillStyle = opt.color;
+        wheelCtx.fillStyle = seg.color;
         wheelCtx.fill();
 
-        // Divider line
+        // Slice divider border
         wheelCtx.lineWidth = 2.5;
-        wheelCtx.strokeStyle = '#3E2723';
+        wheelCtx.strokeStyle = '#FFF8F0';
         wheelCtx.stroke();
 
-        // Draw decorative rim dot
-        const dotAngle = startAngle + sliceAngle / 2;
-        const dotR = radius - 10;
+        // Outer peg dot
+        const pegAngle = startAngle;
+        const px = cx + Math.cos(pegAngle) * (radius - 7);
+        const py = cy + Math.sin(pegAngle) * (radius - 7);
         wheelCtx.beginPath();
-        wheelCtx.arc(cx + Math.cos(dotAngle) * dotR, cy + Math.sin(dotAngle) * dotR, 3.2, 0, Math.PI * 2);
-        wheelCtx.fillStyle = opt.textColor;
-        wheelCtx.globalAlpha = 0.55;
+        wheelCtx.arc(px, py, 3.2, 0, Math.PI * 2);
+        wheelCtx.fillStyle = '#FFF8F0';
         wheelCtx.fill();
-        wheelCtx.globalAlpha = 1;
 
-        // Draw text
+        // Slice label
         wheelCtx.save();
         wheelCtx.translate(cx, cy);
-        wheelCtx.rotate(startAngle + sliceAngle / 2);
+        wheelCtx.rotate(startAngle + arc / 2);
         wheelCtx.textAlign = 'right';
         wheelCtx.textBaseline = 'middle';
-        wheelCtx.fillStyle = opt.textColor;
+        wheelCtx.fillStyle = seg.textColor || '#3E2723';
 
-        const fontSize = Math.max(12, Math.min(20, Math.floor(size / (count > 10 ? 25 : 20))));
-        wheelCtx.font = `700 ${fontSize}px 'Kanit', sans-serif`;
-        wheelCtx.fillText(opt.label, radius - 22, 0);
+        const fontSize = Math.max(12, Math.min(18, Math.floor(radius / 10.5)));
+        wheelCtx.font = `700 ${fontSize}px Kanit, sans-serif`;
+
+        const text = seg.label.length > 14 ? seg.label.slice(0, 13) + '…' : seg.label;
+        wheelCtx.fillText(text, radius - 22, 0);
         wheelCtx.restore();
-      }
+      });
+
+      segmentCountBadge.textContent = `${count} ตัวเลือก`;
     }
 
-    function getWinningIndex(angle) {
-      const count = wheelOptions.length;
-      const sliceAngle = (Math.PI * 2) / count;
-      // Top pointer is at -Math.PI / 2 (or 270 deg)
-      const normalized = (( -Math.PI / 2 - angle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
-      return Math.floor(normalized / sliceAngle) % count;
-    }
-
-    function triggerPointerTick() {
-      wheelPointer.classList.remove('pointer-tick');
-      void wheelPointer.offsetWidth; // trigger reflow
-      wheelPointer.classList.add('pointer-tick');
-      playTickSound();
+    function getWinningIndex() {
+      const count = segments.length;
+      const arc = (Math.PI * 2) / count;
+      // Top pointer is at -90 deg (3π/2)
+      const normalized = (Math.PI * 1.5 - (currentAngle % (Math.PI * 2)) + Math.PI * 4) % (Math.PI * 2);
+      return Math.floor(normalized / arc) % count;
     }
 
     function spinWheel() {
-      if (isSpinning || wheelOptions.length < 2) return;
-      ensureAudio();
+      if (isSpinning || segments.length < 2) return;
+      getAudioCtx();
+      stopTimesUpAlarm();
+      if (isTimerRunning) pauseTimer();
 
       isSpinning = true;
+      const spinBtn = document.getElementById('spinBtn');
+      const spinBtnText = document.getElementById('spinBtnText');
+      const resultBanner = document.getElementById('resultBanner');
+
       spinBtn.disabled = true;
-      centerSpinBtn.disabled = true;
-      spinBtnText.textContent = 'กำลังหมุน...';
-      resultBanner.innerHTML = 'ลุ้นกันเลยว่าจะได้กี่วินาที! 🐿️✨';
+      spinBtnText.textContent = 'กำลังสุ่มเวลา...';
+      resultBanner.innerHTML = 'ลุ้นกันเลย! กระรอกกำลังหมุนวงล้อ... 🐿️';
 
       const startAngle = currentAngle;
-      const extraSpins = 5 + Math.random() * 3; // 5 to 8 full spins
-      const randomOffset = Math.random() * Math.PI * 2;
-      const targetAngle = startAngle + extraSpins * Math.PI * 2 + randomOffset;
-      const duration = 4200; // ms
+      const extraSpins = 6 + Math.random() * 4;
+      const targetAngle = startAngle + extraSpins * Math.PI * 2 + Math.random() * Math.PI * 2;
+      const duration = 4200 + Math.random() * 1200;
       const startTime = performance.now();
 
-      lastTickIndex = getWinningIndex(currentAngle);
+      lastTickIndex = getWinningIndex();
 
-      function easeOutCubic(t) {
-        return 1 - Math.pow(1 - t, 3);
-      }
-
-      function animate(now) {
+      function animateSpin(now) {
         const elapsed = now - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-        const eased = easeOutCubic(progress);
+        const t = Math.min(elapsed / duration, 1);
+        // Smooth ease-out quint
+        const ease = 1 - Math.pow(1 - t, 5);
+        currentAngle = startAngle + (targetAngle - startAngle) * ease;
 
-        currentAngle = startAngle + (targetAngle - startAngle) * eased;
         drawWheel();
 
-        const currentIndex = getWinningIndex(currentAngle);
-        if (currentIndex !== lastTickIndex) {
-          lastTickIndex = currentIndex;
-          triggerPointerTick();
+        const currIdx = getWinningIndex();
+        if (currIdx !== lastTickIndex) {
+          lastTickIndex = currIdx;
+          playTickSound();
+          pointerEl.classList.remove('pointer-tick');
+          void pointerEl.offsetWidth;
+          pointerEl.classList.add('pointer-tick');
         }
 
-        if (progress < 1) {
-          requestAnimationFrame(animate);
+        if (t < 1) {
+          requestAnimationFrame(animateSpin);
         } else {
           isSpinning = false;
           spinBtn.disabled = false;
-          centerSpinBtn.disabled = false;
-          spinBtnText.textContent = 'หมุนอีกครั้ง!';
-          onWheelStop(wheelOptions[currentIndex]);
+          spinBtnText.textContent = 'หมุนวงล้อ!';
+          handleSpinResult(segments[getWinningIndex()]);
         }
       }
 
-      requestAnimationFrame(animate);
+      requestAnimationFrame(animateSpin);
     }
 
-    function onWheelStop(selected) {
+    function handleSpinResult(segment) {
       playWinSound();
       launchConfetti();
-      addHistory(selected.label);
 
-      if (selected.seconds > 0) {
-        resultBanner.innerHTML = `🎉 สุ่มได้: <strong class="text-squirrel text-lg">${escapeHtml(selected.label)}</strong> — ดึงเข้าสู่ตัวจับเวลาแล้ว!`;
-        setTimer(selected.seconds);
+      const resultBanner = document.getElementById('resultBanner');
+
+      if (segment.isJudge || segment.seconds === 0) {
+        resultBanner.innerHTML = `ได้ช่องพิเศษ <strong class="text-squirrel">“${segment.label}”</strong> 👑 ให้กรรมการเลือกเวลา!`;
+        openJudgeModal();
       } else {
-        resultBanner.innerHTML = `👑 สุ่มได้ช่องพิเศษ: <strong class="text-acorn text-lg">${escapeHtml(selected.label)}</strong>`;
-        judgeModal.classList.remove('hidden');
+        resultBanner.innerHTML = `สุ่มได้เวลา <strong class="text-squirrel text-lg">${segment.label}</strong> (${segment.seconds} วินาที) พร้อมลุย!`;
+        setTimer(segment.seconds);
+        addHistory(segment.label, segment.seconds);
       }
     }
 
-    spinBtn.addEventListener('click', spinWheel);
-    centerSpinBtn.addEventListener('click', spinWheel);
+    // =========================================================================
+    // 5. CONFETTI CELEBRATION EFFECT
+    // =========================================================================
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const confettiCtx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiAnimId = null;
 
-    // =========================================================================
-    // 5. JUDGE MODAL (SPECIAL SLOT)
-    // =========================================================================
-    document.querySelectorAll('.judge-preset').forEach(btn => {
-      btn.addEventListener('click', () => {
-        judgeCustomInput.value = btn.dataset.judge;
+    function resizeConfettiCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    function launchConfetti() {
+      resizeConfettiCanvas();
+      const colors = ['#F58220', '#FFA94D', '#3E2723', '#9C5A25', '#FFE0B2', '#10B981'];
+      for (let i = 0; i < 110; i++) {
+        confettiParticles.push({
+          x: window.innerWidth * 0.5 + (Math.random() - 0.5) * 200,
+          y: window.innerHeight * 0.35,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -Math.random() * 14 - 4,
+          size: 6 + Math.random() * 7,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          vr: (Math.random() - 0.5) * 12,
+          life: 1,
+        });
+      }
+      if (!confettiAnimId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParticles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.38;
+        p.rotation += p.vr;
+        p.life -= 0.008;
+
+        confettiCtx.save();
+        confettiCtx.translate(p.x, p.y);
+        confettiCtx.rotate((p.rotation * Math.PI) / 180);
+        confettiCtx.globalAlpha = Math.max(0, p.life);
+        confettiCtx.fillStyle = p.color;
+        confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        confettiCtx.restore();
       });
-    });
 
-    judgeConfirmBtn.addEventListener('click', () => {
-      const secs = Math.max(5, Math.min(3600, parseInt(judgeCustomInput.value, 10) || 60));
-      setTimer(secs);
-      resultBanner.innerHTML = `👑 กรรมการกำหนดเวลา: <strong class="text-squirrel text-lg">${secs} วินาที</strong>`;
-      judgeModal.classList.add('hidden');
-    });
+      confettiParticles = confettiParticles.filter((p) => p.life > 0 && p.y < confettiCanvas.height + 20);
+      if (confettiParticles.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+    }
 
     // =========================================================================
-    // 6. COUNTDOWN TIMER
+    // 6. COUNTDOWN TIMER LOGIC
     // =========================================================================
+    const timerDisplay = document.getElementById('timerDisplay');
+    const timerSubLabel = document.getElementById('timerSubLabel');
+    const timerStatusBadge = document.getElementById('timerStatusBadge');
+    const timerCard = document.getElementById('timerCard');
+    const progressBar = document.getElementById('progressBar');
+    const progressPercent = document.getElementById('progressPercent');
+    const startTimerBtn = document.getElementById('startTimerBtn');
+    const pauseTimerBtn = document.getElementById('pauseTimerBtn');
+
     function formatTime(sec) {
       const m = Math.floor(sec / 60);
       const s = sec % 60;
@@ -927,63 +912,67 @@
 
     function updateTimerUI() {
       timerDisplay.textContent = formatTime(remainingSeconds);
-      const pct = totalDuration > 0 ? Math.max(0, Math.min(100, (remainingSeconds / totalDuration) * 100)) : 0;
+      const pct = totalSeconds > 0 ? Math.max(0, Math.min(100, (remainingSeconds / totalSeconds) * 100)) : 0;
       progressBar.style.width = `${pct}%`;
       progressPercent.textContent = `${Math.round(pct)}%`;
 
-      // Danger color in last 10 seconds
-      if (remainingSeconds <= 10 && remainingSeconds > 0) {
-        timerDisplay.classList.add('text-red-600');
+      // Color warnings when time is low
+      if (remainingSeconds <= 10 && remainingSeconds > 0 && isTimerRunning) {
         timerDisplay.classList.remove('text-choco');
-        progressBar.className = 'h-full rounded-full bg-gradient-to-r from-red-500 to-rose-600 transition-all duration-300 ease-linear';
+        timerDisplay.classList.add('text-red-600');
+        progressBar.className = 'h-full rounded-full bg-gradient-to-r from-red-500 to-orange-500 transition-all duration-300 ease-linear';
+      } else if (remainingSeconds === 0) {
+        timerDisplay.classList.remove('text-choco');
+        timerDisplay.classList.add('text-red-600');
+        timerCard.classList.add('border-red-400', 'bg-red-50/40');
       } else {
         timerDisplay.classList.remove('text-red-600');
         timerDisplay.classList.add('text-choco');
+        timerCard.classList.remove('border-red-400', 'bg-red-50/40');
         progressBar.className = 'h-full rounded-full bg-gradient-to-r from-squirrelLight via-squirrel to-acorn transition-all duration-300 ease-linear';
       }
     }
 
     function setTimer(seconds) {
       pauseTimer();
-      timerCard.classList.remove('timer-alarm');
-      totalDuration = Math.max(1, seconds);
-      remainingSeconds = totalDuration;
-      timerSubLabel.textContent = `เวลาตั้งต้น: ${totalDuration} วินาที`;
+      stopTimesUpAlarm();
+      totalSeconds = Math.max(5, Math.min(1800, Math.round(seconds)));
+      remainingSeconds = totalSeconds;
+      timerSubLabel.textContent = `เวลาตั้งต้น: ${totalSeconds} วินาที`;
       timerStatusBadge.textContent = 'พร้อมเริ่มเกม';
-      timerStatusBadge.className = 'text-xs sm:text-sm font-bold px-3.5 py-1 rounded-full bg-creamDark text-chocoSoft';
+      timerStatusBadge.className = 'text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-creamDark text-chocoSoft';
       updateTimerUI();
     }
 
     function startTimer() {
       if (isTimerRunning) return;
-      ensureAudio();
+      getAudioCtx();
+      stopTimesUpAlarm();
       if (remainingSeconds <= 0) {
-        remainingSeconds = totalDuration;
+        remainingSeconds = totalSeconds;
       }
-      timerCard.classList.remove('timer-alarm');
       isTimerRunning = true;
       startTimerBtn.disabled = true;
       pauseTimerBtn.disabled = false;
       timerStatusBadge.textContent = 'กำลังจับเวลา...';
-      timerStatusBadge.className = 'text-xs sm:text-sm font-bold px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-700';
+      timerStatusBadge.className = 'text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700';
 
       timerInterval = setInterval(() => {
         remainingSeconds--;
         updateTimerUI();
 
-        if (remainingSeconds > 0 && remainingSeconds <= 10) {
+        if (remainingSeconds <= 10 && remainingSeconds > 0) {
           playCountdownBeep(remainingSeconds <= 3);
         }
 
         if (remainingSeconds <= 0) {
-          pauseTimer();
           remainingSeconds = 0;
-          updateTimerUI();
-          timerCard.classList.add('timer-alarm');
+          pauseTimer();
           timerStatusBadge.textContent = 'หมดเวลา!';
-          timerStatusBadge.className = 'text-xs sm:text-sm font-bold px-3.5 py-1 rounded-full bg-red-100 text-red-700';
-          playTimeUpSound();
-          timeUpModal.classList.remove('hidden');
+          timerStatusBadge.className = 'text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-red-100 text-red-600';
+          updateTimerUI();
+          playTimesUpAlarm();
+          openTimesUpModal();
         }
       }, 1000);
     }
@@ -996,54 +985,31 @@
       isTimerRunning = false;
       startTimerBtn.disabled = false;
       pauseTimerBtn.disabled = true;
-      if (remainingSeconds > 0 && remainingSeconds < totalDuration) {
+      if (remainingSeconds > 0 && remainingSeconds < totalSeconds) {
         timerStatusBadge.textContent = 'หยุดชั่วคราว';
-        timerStatusBadge.className = 'text-xs sm:text-sm font-bold px-3.5 py-1 rounded-full bg-amber-100 text-amber-800';
+        timerStatusBadge.className = 'text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-800';
       }
     }
 
     function resetTimer() {
-      setTimer(totalDuration);
+      pauseTimer();
+      stopTimesUpAlarm();
+      remainingSeconds = totalSeconds;
+      timerStatusBadge.textContent = 'พร้อมเริ่มเกม';
+      timerStatusBadge.className = 'text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-creamDark text-chocoSoft';
+      updateTimerUI();
     }
 
-    startTimerBtn.addEventListener('click', startTimer);
-    pauseTimerBtn.addEventListener('click', pauseTimer);
-    resetTimerBtn.addEventListener('click', resetTimer);
-
-    closeTimeUpBtn.addEventListener('click', () => {
-      timeUpModal.classList.add('hidden');
-      timerCard.classList.remove('timer-alarm');
-    });
-
-    // Quick manual adjustments
-    document.querySelectorAll('.adjust-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const delta = parseInt(btn.dataset.adjust, 10);
-        const next = Math.max(5, Math.min(3600, remainingSeconds + delta));
-        remainingSeconds = next;
-        if (next > totalDuration || !isTimerRunning) {
-          totalDuration = Math.max(next, isTimerRunning ? totalDuration : next);
-          timerSubLabel.textContent = `เวลาตั้งต้น: ${totalDuration} วินาที`;
-        }
-        timerCard.classList.remove('timer-alarm');
-        updateTimerUI();
-      });
-    });
-
-    document.querySelectorAll('.set-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        setTimer(parseInt(btn.dataset.set, 10));
-      });
-    });
-
     // =========================================================================
-    // 7. SPIN HISTORY
+    // 7. HISTORY MANAGEMENT
     // =========================================================================
-    function addHistory(label) {
+    const historyList = document.getElementById('historyList');
+
+    function addHistory(label, seconds) {
       const now = new Date();
-      const timeStr = now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      historyItems.unshift({ label, timeStr });
-      if (historyItems.length > 15) historyItems.pop();
+      const timeStr = now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+      historyItems.unshift({ label, seconds, timeStr });
+      if (historyItems.length > 20) historyItems.pop();
       renderHistory();
     }
 
@@ -1052,91 +1018,215 @@
         historyList.innerHTML = '<span class="text-sm text-chocoSoft/60 italic">ยังไม่มีประวัติการหมุนวงล้อ</span>';
         return;
       }
-      historyList.innerHTML = historyItems.map((item, idx) => `
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-semibold border ${idx === 0 ? 'bg-squirrel text-white border-squirrelDark' : 'bg-cream text-choco border-creamDark'}">
-          <span>${idx === 0 ? '🔥' : '🌰'}</span>
-          <span>${escapeHtml(item.label)}</span>
-          <span class="opacity-70 text-[10px]">${item.timeStr}</span>
-        </span>
-      `).join('');
+      historyList.innerHTML = historyItems
+        .map(
+          (item) => `
+          <button type="button" data-hist-sec="${item.seconds}"
+            class="hist-chip inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cream border border-squirrel/30 hover:bg-squirrelLight/30 text-xs font-semibold text-choco transition cursor-pointer"
+            title="คลิกเพื่อตั้งเวลานี้อีกครั้ง">
+            <span class="text-squirrel">🌰</span>
+            <span>${item.label}</span>
+            <span class="text-[10px] text-chocoSoft/60">(${item.timeStr})</span>
+          </button>
+        `
+        )
+        .join('');
+
+      document.querySelectorAll('.hist-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sec = parseInt(btn.getAttribute('data-hist-sec'), 10);
+          if (sec > 0) setTimer(sec);
+        });
+      });
     }
 
-    clearHistoryBtn.addEventListener('click', () => {
+    // =========================================================================
+    // 8. MODALS & SETTINGS PANEL
+    // =========================================================================
+    const settingsModal = document.getElementById('settingsModal');
+    const segmentsList = document.getElementById('segmentsList');
+    const judgeModal = document.getElementById('judgeModal');
+    const timesUpModal = document.getElementById('timesUpModal');
+
+    function openSettings() {
+      renderSegmentsList();
+      settingsModal.classList.remove('hidden');
+      settingsModal.classList.add('flex');
+    }
+    function closeSettings() {
+      settingsModal.classList.add('hidden');
+      settingsModal.classList.remove('flex');
+    }
+
+    function openJudgeModal() {
+      judgeModal.classList.remove('hidden');
+      judgeModal.classList.add('flex');
+    }
+    function closeJudgeModal() {
+      judgeModal.classList.add('hidden');
+      judgeModal.classList.remove('flex');
+    }
+
+    function openTimesUpModal() {
+      timesUpModal.classList.remove('hidden');
+      timesUpModal.classList.add('flex');
+    }
+    function closeTimesUpModal() {
+      stopTimesUpAlarm();
+      timesUpModal.classList.add('hidden');
+      timesUpModal.classList.remove('flex');
+    }
+
+    function renderSegmentsList() {
+      segmentsList.innerHTML = segments
+        .map(
+          (seg, idx) => `
+          <li class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-cream border border-choco/10">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-4 h-4 rounded-full shrink-0 border border-choco/20" style="background:${seg.color}"></span>
+              <span class="font-semibold text-sm text-choco truncate">${seg.label}</span>
+              <span class="text-xs text-acorn shrink-0">(${seg.seconds === 0 ? 'กรรมการเลือก' : seg.seconds + ' วิ'})</span>
+            </div>
+            <button type="button" data-del-idx="${idx}"
+              class="del-seg-btn px-2 py-1 rounded-lg text-xs font-bold text-red-600 hover:bg-red-50 transition cursor-pointer ${segments.length <= 2 ? 'opacity-40 cursor-not-allowed' : ''}"
+              ${segments.length <= 2 ? 'disabled' : ''}>
+              ลบ
+            </button>
+          </li>
+        `
+        )
+        .join('');
+
+      document.querySelectorAll('.del-seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (segments.length <= 2) return;
+          const idx = parseInt(btn.getAttribute('data-del-idx'), 10);
+          segments.splice(idx, 1);
+          saveSegments();
+          drawWheel();
+          renderSegmentsList();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 9. EVENT LISTENERS
+    // =========================================================================
+    document.getElementById('spinBtn').addEventListener('click', spinWheel);
+    document.getElementById('centerSpinBtn').addEventListener('click', spinWheel);
+
+    startTimerBtn.addEventListener('click', startTimer);
+    pauseTimerBtn.addEventListener('click', pauseTimer);
+    document.getElementById('resetTimerBtn').addEventListener('click', resetTimer);
+
+    document.querySelectorAll('.adjust-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const delta = parseInt(btn.getAttribute('data-adjust'), 10);
+        const next = Math.max(5, Math.min(1800, remainingSeconds + delta));
+        if (!isTimerRunning) {
+          setTimer(next);
+        } else {
+          remainingSeconds = next;
+          totalSeconds = Math.max(totalSeconds, next);
+          updateTimerUI();
+        }
+      });
+    });
+
+    document.querySelectorAll('.set-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sec = parseInt(btn.getAttribute('data-set'), 10);
+        setTimer(sec);
+      });
+    });
+
+    document.getElementById('clearHistoryBtn').addEventListener('click', () => {
       historyItems = [];
       renderHistory();
     });
 
-    // =========================================================================
-    // 8. CONFETTI EFFECT (Pure Canvas)
-    // =========================================================================
-    const confettiCanvas = document.getElementById('confettiCanvas');
-    const cCtx = confettiCanvas.getContext('2d');
-    let confettiPieces = [];
-    let confettiAnimId = null;
-
-    function resizeConfetti() {
-      confettiCanvas.width = window.innerWidth;
-      confettiCanvas.height = window.innerHeight;
-    }
-
-    function launchConfetti() {
-      resizeConfetti();
-      const colors = ['#F58220', '#FF9F43', '#FFD166', '#8D5524', '#E53935', '#10B981', '#FFF0DC'];
-      for (let i = 0; i < 110; i++) {
-        confettiPieces.push({
-          x: window.innerWidth * 0.5 + (Math.random() - 0.5) * 260,
-          y: window.innerHeight * 0.35 + (Math.random() - 0.5) * 80,
-          vx: (Math.random() - 0.5) * 14,
-          vy: -Math.random() * 12 - 4,
-          size: Math.random() * 8 + 5,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          rotation: Math.random() * 360,
-          vRot: (Math.random() - 0.5) * 12,
-          life: 1,
-        });
-      }
-      if (!confettiAnimId) animateConfetti();
-    }
-
-    function animateConfetti() {
-      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-      confettiPieces.forEach(p => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.32; // gravity
-        p.rotation += p.vRot;
-        p.life -= 0.008;
-
-        cCtx.save();
-        cCtx.globalAlpha = Math.max(0, p.life);
-        cCtx.translate(p.x, p.y);
-        cCtx.rotate((p.rotation * Math.PI) / 180);
-        cCtx.fillStyle = p.color;
-        cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
-        cCtx.restore();
-      });
-
-      confettiPieces = confettiPieces.filter(p => p.life > 0 && p.y < confettiCanvas.height + 20);
-      if (confettiPieces.length > 0) {
-        confettiAnimId = requestAnimationFrame(animateConfetti);
-      } else {
-        confettiAnimId = null;
-        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-      }
-    }
-
-    // =========================================================================
-    // 9. INIT
-    // =========================================================================
-    window.addEventListener('resize', () => {
-      resizeWheelCanvas();
-      resizeConfetti();
+    // Sound Mute Toggle
+    const muteBtn = document.getElementById('muteBtn');
+    const muteIcon = document.getElementById('muteIcon');
+    const muteText = document.getElementById('muteText');
+    muteBtn.addEventListener('click', () => {
+      isMuted = !isMuted;
+      if (isMuted) stopTimesUpAlarm();
+      muteIcon.textContent = isMuted ? '🔇' : '🔊';
+      muteText.textContent = isMuted ? 'ปิดเสียงแล้ว' : 'เสียงเปิดอยู่';
     });
 
-    window.onload = function () {
-      resizeConfetti();
+    // Test Time's Up Alarm Button
+    document.getElementById('testAlarmBtn').addEventListener('click', () => {
+      getAudioCtx();
+      if (isMuted) {
+        isMuted = false;
+        muteIcon.textContent = '🔊';
+        muteText.textContent = 'เสียงเปิดอยู่';
+      }
+      playTimesUpAlarm();
+    });
+
+    // Settings Modal Events
+    document.getElementById('toggleSettingsBtn').addEventListener('click', openSettings);
+    document.getElementById('closeSettingsBtn').addEventListener('click', closeSettings);
+    document.getElementById('doneSettingsBtn').addEventListener('click', closeSettings);
+
+    document.getElementById('addSegmentForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const label = document.getElementById('newLabelInput').value.trim();
+      const seconds = parseInt(document.getElementById('newSecondsInput').value, 10);
+      if (!label || isNaN(seconds) || seconds < 0) return;
+      const palette = PALETTE[segments.length % PALETTE.length];
+      segments.push({
+        label,
+        seconds,
+        color: palette.color,
+        textColor: palette.textColor,
+        isJudge: seconds === 0,
+      });
+      saveSegments();
+      drawWheel();
+      renderSegmentsList();
+      document.getElementById('newLabelInput').value = '';
+    });
+
+    document.getElementById('restoreDefaultsBtn').addEventListener('click', () => {
+      segments = DEFAULT_SEGMENTS.map((s) => ({ ...s }));
+      saveSegments();
+      drawWheel();
+      renderSegmentsList();
+    });
+
+    // Judge Modal Events
+    document.querySelectorAll('.judge-preset').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sec = parseInt(btn.getAttribute('data-judge'), 10);
+        setTimer(sec);
+        addHistory(`ตามใจกรรมการ (${sec}วิ)`, sec);
+        closeJudgeModal();
+      });
+    });
+
+    document.getElementById('judgeApplyCustomBtn').addEventListener('click', () => {
+      const sec = Math.max(5, Math.min(1800, parseInt(document.getElementById('judgeCustomSeconds').value, 10) || 60));
+      setTimer(sec);
+      addHistory(`ตามใจกรรมการ (${sec}วิ)`, sec);
+      closeJudgeModal();
+    });
+
+    document.getElementById('closeTimesUpBtn').addEventListener('click', closeTimesUpModal);
+
+    // Responsive Resize
+    window.addEventListener('resize', () => {
       resizeWheelCanvas();
-      renderOptionsList();
+      resizeConfettiCanvas();
+    });
+
+    // Initial Boot
+    window.onload = function () {
+      resizeWheelCanvas();
+      resizeConfettiCanvas();
       updateTimerUI();
     };
   </script>
