@@ -111,10 +111,12 @@
         padding-bottom: 2rem;
       }
       .lcd-wheel-box {
-        max-width: 560px !important;
+        width: 460px !important;
+        height: 460px !important;
+        max-width: 90vw !important;
       }
       .lcd-timer-digits {
-        font-size: 8.5rem !important;
+        font-size: 7.5rem !important;
       }
     }
 
@@ -128,7 +130,9 @@
         padding-bottom: 0.75rem;
       }
       .lcd-wheel-box {
-        max-width: 340px !important;
+        width: 340px !important;
+        height: 340px !important;
+        max-width: 85vw !important;
       }
       .lcd-timer-digits {
         font-size: 5rem !important;
@@ -245,9 +249,9 @@
         </div>
 
         <!-- Wheel Container -->
-        <div class="lcd-wheel-box relative w-full max-w-[340px] sm:max-w-[360px] lg:max-w-[420px] aspect-square flex items-center justify-center my-1.5">
+        <div class="lcd-wheel-box relative w-[300px] h-[300px] sm:w-[360px] sm:h-[360px] lg:w-[400px] lg:h-[400px] shrink-0 flex items-center justify-center my-4">
           <!-- Outer Decorative Ring -->
-          <div class="absolute inset-0 rounded-full bg-gradient-to-br from-squirrel via-acorn to-choco p-2.5 shadow-xl">
+          <div class="w-full h-full rounded-full bg-gradient-to-br from-squirrel via-acorn to-choco p-2.5 shadow-xl flex items-center justify-center">
             <div class="w-full h-full rounded-full bg-creamDark flex items-center justify-center overflow-hidden">
               <canvas id="wheelCanvas" class="w-full h-full block"></canvas>
             </div>
